@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Bing Rewards Automator",
+  "version": "1.0.0",
+  "description": "Automate desktop and mobile Bing searches with customizable counts and randomized human-like delays.",
+  "permissions": [
+    "debugger",
+    "alarms",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://rewards.bing.com/*",
+    "https://rewards.microsoft.com/*",
+    "https://www.bing.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Bing Rewards Automator",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

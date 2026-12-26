@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bing Rewards Automator</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="medallion">
+        <img src="icons/icon48.png" alt="Rewards" width="24" height="24" />
+      </div>
+      <div class="header-info">
+        <div class="header-title-row">
+          <h1 id="headerTitle">Bing Rewards Automator</h1>
+          <span class="badge" id="statusBadge">Idle</span>
+        </div>
+        <div class="level-row">
+          <span class="level-pill" id="levelPill">Auto</span>
+          <span class="level-sub" id="progressLabel">Ready to start</span>
+          <span class="level-pct" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="alertBox" class="alert hidden" role="alert"></div>
+
+      <div class="points-card">
+        <span class="points-label">Available points</span>
+        <div class="points-main">
+          <img src="icons/coins.png" alt="Points" width="24" height="24" />
+          <span class="points-value" id="availablePointsValue">--</span>
+        </div>
+        <a href="https://rewards.bing.com/redeem" target="_blank" rel="noopener noreferrer" class="points-redeem">
+          Redeem &rsaquo;
+        </a>
+      </div>
+
+      <section class="actions" id="startActions">
+        <button type="button" class="card-btn btn-desktop" id="desktopBtn">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <span class="card-label">Desktop</span>
+          <span class="card-action">Run &rsaquo;</span>
+        </button>
+
+        <button type="button" class="card-btn btn-mobile" id="mobileBtn">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <span class="card-label">Mobile</span>
+          <span class="card-action">Run &rsaquo;</span>
+        </button>
+
+        <button type="button" class="card-btn btn-both" id="bothBtn">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <span class="card-label">Both</span>
+          <span class="card-action">Run &rsaquo;</span>
+        </button>
+      </section>
+
+      <div class="tasks-card">
+        <div class="tasks-card-text">
+          <div class="tasks-title">Daily Set &amp; Earn</div>
+          <div class="tasks-sub">Complete offers &amp; auto-claim</div>
+        </div>
+        <button type="button" class="cta-white" id="tasksBtn">
+          Run tasks
+        </button>
+      </div>
+
+      <section class="stop-wrap hidden" id="stopSection">
+        <button type="button" class="btn-stop" id="stopBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+          </svg>
+          <span>Stop Automation</span>
+        </button>
+      </section>
+
+      <section class="panel-card">
+        <div class="settings-grid">
+          <div class="field">
+            <label for="desktopCount">Desktop Searches</label>
+            <div class="search-input-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="number" id="desktopCount" min="0" max="200" value="30" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="mobileCount">Mobile Searches</label>
+            <div class="search-input-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="number" id="mobileCount" min="0" max="200" value="20" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="minDelay">Min Delay (ms)</label>
+            <div class="search-input-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 14"></polyline>
+              </svg>
+              <input type="number" id="minDelay" min="1000" step="500" value="15000" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="maxDelay">Max Delay (ms)</label>
+            <div class="search-input-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 14"></polyline>
+              </svg>
+              <input type="number" id="maxDelay" min="1000" step="500" value="35000" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="panel-card toggles-card">
+        <label class="checkbox-row">
+          <input type="checkbox" id="autoRunDailyCheck" />
+          <span>Auto-run daily (Tasks + Searches) on startup</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="openRewardsCheck" />
+          <span>Open Rewards dashboard on finish</span>
+        </label>
+        <div class="auto-meta">
+          <span id="lastAutoRunText">Last auto-run: Never</span>
+          <button type="button" class="link-btn" id="safePresetBtn">Safe Delay (15-35s)</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span class="version">v1.0.0</span>
+      <a href="https://rewards.bing.com/dashboard" target="_blank" rel="noopener noreferrer" class="footer-link">
+        Rewards Dashboard &rsaquo;
+      </a>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
