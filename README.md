@@ -1,4 +1,5 @@
 # Bing Rewards Automator
+<img width="348" height="584" alt="image" src="https://github.com/user-attachments/assets/bc13db06-a108-46a2-86ec-d6b6163a6c86" />
 
 A Manifest V3 browser extension for **Brave** and **Google Chrome** that automates Microsoft Rewards Bing searches, Daily Set & Earn activities, and point claiming with a Microsoft Rewards dark UI.
 
